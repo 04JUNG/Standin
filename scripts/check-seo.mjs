@@ -152,6 +152,7 @@ for (const [path, html] of documents) {
   assert.ok(!/오픈베타|클로즈베타|OPEN BETA|CLOSED BETA|オープンベータ/i.test(html), `${path}: no retired beta promotion`);
   assert.ok(!/href="[^"]*(?:#beta|\/feedback\/|\/closed-beta\/|\/legal\/beta\/|github\.com\/04JUNG\/Standin-client\/releases)/.test(html), `${path}: no retired campaign or app download links`);
   assert.ok(!html.includes("supporters-popup"), `${path}: no recruitment popup`);
+  assert.ok(!html.includes("funding-popup"), `${path}: no funding popup`);
 }
 const signupHtml = await readFile(new URL("signup/index.html", dist), "utf8");
 assert.match(signupHtml, /name="robots" content="noindex"/, "signup: existing private-flow indexing policy");
